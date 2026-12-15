@@ -1,21 +1,32 @@
-﻿# Final Submission Status
+﻿# Final Submission Update
 
-## Available deliverables
-- Python notebooks and saved models
-- Processed CSV and Parquet datasets in submission ZIP
+## Completed and available
+- Python data preparation and risk scoring notebooks
+- Processed datasets and trained models
 - PostgreSQL scripts and execution results
-- Excel statistical analysis and Top50 engine
-- Power BI dashboard and PDF
+- Query 2 EXPLAIN execution plan
+- Excel Z-test and dynamic Top50 risk engine
+- Power BI dashboard and PDF export
+- Default threshold KPI reconciliation
 - Weekly reports and final report
-- Alternative HTML execution evidence
 
-## Outstanding PRD requirements
+## Golden Numbers
+- Clean transactions: 283726
+- Fraud transactions: 473
+- Total fraud loss: 58591.39
+
+## Model Performance
+- Histogram Gradient Boosting OOF PR-AUC: 0.857602
+- ROC-AUC: 0.980184
+- Recommended provisional threshold: 0.30
+
+## Remaining limitations
 - Embedded Excel Power Query connections
-- Live Power BI interaction verification
-- Mandatory screenshot evidence not replaced by HTML
-- Recorded 7-10 minute walkthrough and README link
-- Historical daily Git commits cannot be recreated genuinely
-- Repository naming format and reviewer access
+- Verification of Power BI threshold 0.30 screenshot
+- Live slicer synchronization and drill-through testing
+- Remaining mandatory native screenshot evidence
+- Recorded walkthrough and video link
+- Historical daily Git commit requirement
+- Reviewer access and repository naming verification
 
-Alternative evidence requires reviewer approval.
-This submission does not claim full PRD compliance.
+Alternative execution evidence requires reviewer approval.
