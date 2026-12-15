@@ -35,3 +35,14 @@ File presence alone does not establish functional correctness.
 
 Historical daily commits cannot be recreated retrospectively.
 Any outstanding PRD requirement needs reviewer acceptance.
+
+## Latest Excel Power Query Update
+
+- Two embedded Power Queries created successfully.
+- Two connections verified.
+- 283726 transactions and 20 segments refreshed.
+- Statistical workbook: excel/Fraud_Statistical_Analysis.xlsx
+- Power Query workbook: excel/Fraud_PowerQuery_Test.xlsx
+- Single-workbook integration remains limited by Excel version compatibility.
+- Reviewer acceptance of separate workbooks is required.
+

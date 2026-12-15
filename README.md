@@ -234,3 +234,14 @@ that all mandatory requirements have been fulfilled.
 https://go.screenpal.com/watch/cOloDXnaCeO
 
 [Final Verification](SUBMISSION_STATUS.md)
+
+## Latest Excel Power Query Update
+
+- Two embedded Power Queries created successfully.
+- Two connections verified.
+- 283726 transactions and 20 segments refreshed.
+- Statistical workbook: excel/Fraud_Statistical_Analysis.xlsx
+- Power Query workbook: excel/Fraud_PowerQuery_Test.xlsx
+- Single-workbook integration remains limited by Excel version compatibility.
+- Reviewer acceptance of separate workbooks is required.
+
