@@ -1,0 +1,12 @@
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=6143.58..6143.59 rows=1 width=16) (actual time=72.408..77.576 rows=1 loops=1)
+   ->  Gather  (cost=6143.47..6143.58 rows=1 width=16) (actual time=72.009..77.565 rows=2 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         ->  Partial Aggregate  (cost=5143.47..5143.48 rows=1 width=16) (actual time=42.356..42.356 rows=1 loops=2)
+               ->  Parallel Seq Scan on fraud_txn  (cost=0.00..4308.98 rows=166898 width=2) (actual time=0.745..25.723 rows=141863 loops=2)
+ Planning Time: 21.787 ms
+ Execution Time: 79.591 ms
+(8 rows)
+
