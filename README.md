@@ -232,3 +232,5 @@ that all mandatory requirements have been fulfilled.
 
 ## Recorded Walkthrough
 https://go.screenpal.com/watch/cOloDXnaCeO
+
+[Final Verification](SUBMISSION_STATUS.md)
