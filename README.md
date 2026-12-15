@@ -1,4 +1,4 @@
-# Fraud Risk Analytics
+﻿# Fraud Risk Analytics
 
 Visa Payments Risk & Fraud Analytics capstone project. The project cleans and
 scores credit-card transactions, performs SQL risk analysis, develops an Excel
@@ -206,3 +206,24 @@ environment; record and share the 7-10 minute walkthrough; and publish the
 reviewed local Git history to a GitHub repository. The final report PDF is
 regenerated from corrected Markdown and has seven pages. The 30-day production
 SQL variant remains conditional on access to its documented production inputs.
+
+## Latest Submission Update
+
+GitHub: https://github.com/Poonam4385/Visa-Credit-Card-Fraud-Detection
+
+Alternative execution evidence:
+[Evidence Index](reports/verified_evidence/index.html)
+
+- Executed Python notebooks and SQL logs are retained.
+- Genuine existing outputs are exported as HTML evidence.
+- Incorrect automated screenshots were removed.
+- Original analytical plots and Excel evidence are retained.
+- Power BI static evidence and dashboard files are included.
+- Live Power BI interaction checks remain incomplete.
+- Embedded Power Query connections remain incomplete.
+- Walkthrough video remains outstanding unless supplied separately.
+- Excluded datasets require regeneration or separate provision.
+- Reviewer approval is required for alternative evidence.
+
+This package is a partial-compliance submission, not a claim
+that all mandatory requirements have been fulfilled.
