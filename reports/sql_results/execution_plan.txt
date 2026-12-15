@@ -1,0 +1,42 @@
+Hash Join  (cost=27826.55..29021.69 rows=225 width=244) (actual time=325.101..325.795 rows=19 loops=1)
+  Hash Cond: ((b.risk_segment)::text = (s.risk_segment)::text)
+  Buffers: shared hit=41921
+  ->  Subquery Scan on b  (cost=27808.00..28993.54 rows=225 width=106) (actual time=325.043..325.705 rows=19 loops=1)
+        Filter: ((b.history_hours >= 12) AND (b.txn_count >= 20) AND (b.baseline_avg > '0'::numeric) AND ((b.txn_count)::numeric >= ('4'::numeric * b.baseline_avg)))
+        Rows Removed by Filter: 941
+        Buffers: shared hit=41920
+        ->  WindowAgg  (cost=27808.00..28537.54 rows=18240 width=106) (actual time=324.316..325.528 rows=960 loops=1)
+              Buffers: shared hit=41920
+              ->  WindowAgg  (cost=27807.96..28218.34 rows=18240 width=98) (actual time=324.303..325.081 rows=960 loops=1)
+                    Buffers: shared hit=41920
+                    ->  Sort  (cost=27807.94..27853.54 rows=18240 width=58) (actual time=324.295..324.329 rows=960 loops=1)
+                          Sort Key: s_1.risk_segment, h.hour_index
+                          Sort Method: quicksort  Memory: 70kB
+                          Buffers: shared hit=41920
+                          ->  HashAggregate  (cost=26334.62..26517.02 rows=18240 width=58) (actual time=323.012..323.215 rows=960 loops=1)
+                                Group Key: s_1.risk_segment, h.hour_index
+                                Batches: 1  Memory Usage: 913kB
+                                Buffers: shared hit=41920
+                                ->  Merge Right Join  (cost=1534.57..23497.36 rows=283726 width=52) (actual time=2.156..238.220 rows=283733 loops=1)
+                                      Merge Cond: (((t.risk_segment)::text = (s_1.risk_segment)::text) AND (t.hour_index = h.hour_index))
+                                      Buffers: shared hit=41920
+                                      ->  Index Scan using idx_segment_hour on fraud_txn t  (cost=0.42..15579.37 rows=283726 width=19) (actual time=0.021..83.379 rows=283726 loops=1)
+                                            Buffers: shared hit=41919
+                                      ->  Sort  (cost=1534.15..1579.75 rows=18240 width=42) (actual time=2.126..12.830 rows=283684 loops=1)
+                                            Sort Key: s_1.risk_segment, h.hour_index
+                                            Sort Method: quicksort  Memory: 55kB
+                                            Buffers: shared hit=1
+                                            ->  Nested Loop  (cost=0.00..243.23 rows=18240 width=42) (actual time=0.030..0.164 rows=960 loops=1)
+                                                  Buffers: shared hit=1
+                                                  ->  Function Scan on generate_series h  (cost=0.00..0.48 rows=48 width=4) (actual time=0.013..0.015 rows=48 loops=1)
+                                                  ->  Materialize  (cost=0.00..15.70 rows=380 width=38) (actual time=0.000..0.001 rows=20 loops=48)
+                                                        Buffers: shared hit=1
+                                                        ->  Seq Scan on segment_profile s_1  (cost=0.00..13.80 rows=380 width=38) (actual time=0.010..0.012 rows=20 loops=1)
+                                                              Buffers: shared hit=1
+  ->  Hash  (cost=13.80..13.80 rows=380 width=76) (actual time=0.043..0.044 rows=20 loops=1)
+        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+        Buffers: shared hit=1
+        ->  Seq Scan on segment_profile s  (cost=0.00..13.80 rows=380 width=76) (actual time=0.029..0.033 rows=20 loops=1)
+              Buffers: shared hit=1
+Planning Time: 0.712 ms
+Execution Time: 326.193 ms

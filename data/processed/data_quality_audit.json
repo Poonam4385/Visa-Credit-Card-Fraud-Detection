@@ -1,0 +1,8 @@
+{
+  "Original_transactions": 284807,
+  "Clean_transactions": 283726,
+  "Duplicates_removed": 1081,
+  "Missing_values": 0,
+  "Fraud_transactions": 473,
+  "Fraud_rate_pct": 0.1667101358352777
+}

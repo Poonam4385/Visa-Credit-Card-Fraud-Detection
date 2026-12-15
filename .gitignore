@@ -1,0 +1,45 @@
+data/raw/
+*.parquet
+__pycache__/
+.ipynb_checkpoints/
+**/.venv/
+.venv/
+.env
+.env.*
+!.env.example
+*.pyc
+*.abf
+*.zip
+**/backups/
+**/.pbi/
+**/kagglehub-cache/
+**/postgres-data/
+
+# Temporary editors, generated backups, and local-only validation files
+**/~$*
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.swp
+*.swo
+
+# Exclude duplicate or non-submission exports; retain the requested canonical files
+/Fraud_Risk_Command_Dashboard.pbix
+/dashboard/Fraud_Risk_Command_Dashboard.pbix
+/Fraud detection.ipynb
+/excel/Excel_Compatibility_Final.xlsx
+/excel/Excel_Online_Test.xlsx
+/excel/Fraud_Statistical_Analysis_Final (1).xlsx
+/excel/Fraud_Statistical_Analysis_repair.xlsx
+
+# Exclude duplicate PBIP source trees with machine-specific File.Contents paths.
+# The required, self-contained Power BI PBIX and PDF remain in dashboard/.
+/Fraud_Risk_Command_Dashboard.pbip
+/Fraud_Risk_Command_Dashboard.Report/
+/Fraud_Risk_Command_Dashboard.SemanticModel/
+/powerbi/Fraud_Risk_Command_Dashboard.pbip
+/powerbi/Fraud_Risk_Command_Dashboard.Report/
+/powerbi/Fraud_Risk_Command_Dashboard.SemanticModel/
+/powerbi/fraud_txn.csv

@@ -1,0 +1,77 @@
+Total Transactions =
+COUNTROWS(fraud_txn) + 0
+
+Actual Fraud Count =
+CALCULATE(COUNTROWS(fraud_txn), fraud_txn[is_fraud] = 1) + 0
+
+Total Fraud Loss =
+CALCULATE(SUM(fraud_txn[amount]), fraud_txn[is_fraud] = 1) + 0
+
+Fraud Rate % =
+DIVIDE([Actual Fraud Count], [Total Transactions], 0)
+
+Total Transaction Volume =
+SUM(fraud_txn[amount])
+
+Fraud Loss Share of Volume % =
+DIVIDE([Total Fraud Loss], [Total Transaction Volume], 0)
+
+Threshold =
+ROUND(SELECTEDVALUE('Fraud Probability Threshold'[Fraud Probability Threshold], 0.50), 2)
+
+Flagged Transactions =
+VAR t = [Threshold] RETURN CALCULATE(COUNTROWS(fraud_txn), fraud_txn[fraud_probability] >= t) + 0
+
+True Positives =
+VAR t = [Threshold] RETURN CALCULATE(COUNTROWS(fraud_txn), fraud_txn[is_fraud] = 1, fraud_txn[fraud_probability] >= t) + 0
+
+False Positives =
+VAR t = [Threshold] RETURN CALCULATE(COUNTROWS(fraud_txn), fraud_txn[is_fraud] = 0, fraud_txn[fraud_probability] >= t) + 0
+
+False Negatives =
+VAR t = [Threshold] RETURN CALCULATE(COUNTROWS(fraud_txn), fraud_txn[is_fraud] = 1, fraud_txn[fraud_probability] < t) + 0
+
+True Negatives =
+VAR t = [Threshold] RETURN CALCULATE(COUNTROWS(fraud_txn), fraud_txn[is_fraud] = 0, fraud_txn[fraud_probability] < t) + 0
+
+Precision =
+DIVIDE([True Positives], [Flagged Transactions], 0)
+
+Recall =
+DIVIDE([True Positives], [True Positives] + [False Negatives], 0)
+
+False Positive Rate =
+DIVIDE([False Positives], [False Positives] + [True Negatives], 0)
+
+F1 Score =
+DIVIDE(2 * [Precision] * [Recall], [Precision] + [Recall], 0)
+
+Prevented Fraud Loss =
+VAR t = [Threshold] RETURN CALCULATE(SUM(fraud_txn[amount]), fraud_txn[is_fraud] = 1, fraud_txn[fraud_probability] >= t) + 0
+
+Missed Fraud Loss =
+[Total Fraud Loss] - [Prevented Fraud Loss]
+
+Loss Capture Rate =
+DIVIDE([Prevented Fraud Loss], [Total Fraud Loss], 0)
+
+Alerts per 1000 Transactions =
+DIVIDE([Flagged Transactions], [Total Transactions], 0) * 1000
+
+Net Benefit =
+[Prevented Fraud Loss] - [False Positives] * [Review Cost per Alert Value]
+
+Flagged @ 0.50 =
+CALCULATE(COUNTROWS(fraud_txn), fraud_txn[fraud_probability] >= 0.50) + 0
+
+Flagged Change vs 0.50 =
+[Flagged Transactions] - [Flagged @ 0.50]
+
+Is Flagged =
+IF(HASONEVALUE(fraud_txn[txn_id]) && MAX(fraud_txn[fraud_probability]) >= [Threshold], 1, 0)
+
+Confusion Matrix Check =
+IF([True Positives] + [False Positives] + [False Negatives] + [True Negatives] = [Total Transactions], "PASS", "FAIL")
+
+Golden Numbers Check =
+VAR n = CALCULATE([Total Transactions], REMOVEFILTERS()) VAR f = CALCULATE([Actual Fraud Count], REMOVEFILTERS()) VAR l = CALCULATE([Total Fraud Loss], REMOVEFILTERS()) RETURN IF(n = 283726 && f = 473 && ROUND(l,2) = 58591.39, "PASS", "FAIL")

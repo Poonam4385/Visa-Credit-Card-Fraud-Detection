@@ -1,0 +1,411 @@
+Extracted notebook execution transcript: 02_risk_scoring.executed.ipynb
+Source: executed cell metadata and outputs embedded in the preserved notebook.
+No notebook cells were re-run to create this transcript.
+SHA-256: 1b8d5b64a606c2725d2cbd97ec8b939fa1b34127b0011980441cd41a12403f38
+Code cells: 34
+
+=== Code cell 1; execution_count=1 ===
+[No stored cell output.]
+
+=== Code cell 2; execution_count=2 ===
+[No stored cell output.]
+
+=== Code cell 3; execution_count=3 ===
+Requirement already satisfied: kagglehub in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (1.0.3)
+Requirement already satisfied: certifi>=2026.10.19 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (2026.11.20)
+Requirement already satisfied: kagglesdk<1.0,>=0.1.38 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (0.1.39)
+Requirement already satisfied: packaging in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (26.4)
+Requirement already satisfied: pyyaml in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (6.0.5)
+Requirement already satisfied: requests in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (2.34.2)
+Requirement already satisfied: tqdm in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (4.70.1)
+Requirement already satisfied: protobuf in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglesdk<1.0,>=0.1.38->kagglehub) (7.37.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from requests->kagglehub) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from requests->kagglehub) (3.22)
+Requirement already satisfied: urllib3<3,>=1.26 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from requests->kagglehub) (2.8.1)
+Requirement already satisfied: colorama in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from tqdm->kagglehub) (0.4.6)
+Note: you may need to restart the kernel to use updated packages.
+
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: D:\stage3_fraud_validation_20261215\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+
+=== Code cell 4; execution_count=4 ===
+Dataset loaded successfully!
+Dataset shape: (284807, 31)
+
+   Time        V1        V2        V3        V4        V5        V6        V7  \
+0   0.0 -1.359807 -0.072781  2.536347  1.378155 -0.338321  0.462388  0.239599
+1   0.0  1.191857  0.266151  0.166480  0.448154  0.060018 -0.082361 -0.078803
+2   1.0 -1.358354 -1.340163  1.773209  0.379780 -0.503198  1.800499  0.791461
+3   1.0 -0.966272 -0.185226  1.792993 -0.863291 -0.010309  1.247203  0.237609
+4   2.0 -1.158233  0.877737  1.548718  0.403034 -0.407193  0.095921  0.592941
+
+         V8        V9  ...       V21       V22       V23       V24       V25  \
+0  0.098698  0.363787  ... -0.018307  0.277838 -0.110474  0.066928  0.128539
+1  0.085102 -0.255425  ... -0.225775 -0.638672  0.101288 -0.339846  0.167170
+2  0.247676 -1.514654  ...  0.247998  0.771679  0.909412 -0.689281 -0.327642
+3  0.377436 -1.387024  ... -0.108300  0.005274 -0.190321 -1.175575  0.647376
+4 -0.270533  0.817739  ... -0.009431  0.798278 -0.137458  0.141267 -0.206010
+
+        V26       V27       V28  Amount  Class
+0 -0.189115  0.133558 -0.021053  149.62      0
+1  0.125895 -0.008983  0.014724    2.69      0
+2 -0.139097 -0.055353 -0.059752  378.66      0
+3 -0.221929  0.062723  0.061458  123.50      0
+4  0.502292  0.219422  0.215153   69.99      0
+
+[5 rows x 31 columns]
+
+=== Code cell 5; execution_count=5 ===
+Original shape: (284807, 31)
+Missing values: 0
+
+Duplicates: 1081
+
+Clean shape: (283726, 32)
+Fraud count: 473
+Fraud rate (%): 0.1667101358352777
+
+          count        mean         std  min   25%    50%     75%       max
+Class
+0      283253.0   88.413575  250.379023  0.0  5.67  22.00   77.46  25691.16
+1         473.0  123.871860  260.211041  0.0  1.00   9.82  105.89   2125.87
+Data cleaning completed successfully!
+
+
+=== Code cell 6; execution_count=6 ===
+                  Metric         Value
+0  Original_transactions  284807.00000
+1     Clean_transactions  283726.00000
+2     Duplicates_removed    1081.00000
+3         Missing_values       0.00000
+4     Fraud_transactions     473.00000
+5         Fraud_rate_pct       0.16671
+
+=== Code cell 7; execution_count=7 ===
+<Figure size 1300x500 with 2 Axes>
+
+=== Code cell 8; execution_count=8 ===
+   Time  Hour_Index  Hour_of_Day  Day_Index  Hour_Sin  Hour_Cos
+0   0.0           0            0          0       0.0       1.0
+1   0.0           0            0          0       0.0       1.0
+2   1.0           0            0          0       0.0       1.0
+3   1.0           0            0          0       0.0       1.0
+4   2.0           0            0          0       0.0       1.0
+Total predictive features: 32
+
+
+=== Code cell 9; execution_count=9 ===
+<Figure size 1200x500 with 2 Axes>
+
+=== Code cell 10; execution_count=10 ===
+    Dataset  Transactions  Fraud  Fraud_Rate
+0  Training        226980    378    0.001665
+1   Holdout         56746     95    0.001674
+
+=== Code cell 11; execution_count=11 ===
+              Transactions  Frauds  Fraud_Rate
+Risk_Segment
+BRS-10                 829     220    0.265380
+BRS-07               13917     133    0.009557
+BRS-20                2392      10    0.004181
+BRS-17                4170      16    0.003837
+BRS-12                2348       9    0.003833
+BRS-03               23972      37    0.001543
+BRS-06               23036      12    0.000521
+BRS-14                2442       1    0.000410
+BRS-13               28005      11    0.000393
+BRS-18               25570       9    0.000352
+BRS-05               30048       8    0.000266
+BRS-04               14026       2    0.000143
+BRS-15               11248       1    0.000089
+BRS-01               22758       2    0.000088
+BRS-02               27299       2    0.000073
+BRS-08                8239       0    0.000000
+BRS-11               20341       0    0.000000
+BRS-09                6457       0    0.000000
+BRS-16                 321       0    0.000000
+BRS-19               16308       0    0.000000
+
+=== Code cell 12; execution_count=12 ===
+   Clusters        Inertia  Silhouette
+0         5  243644.062500    0.080284
+1        10  207842.781250    0.088654
+2        15  181829.109375    0.070974
+3        20  162191.718750    0.084879
+4        25  156163.750000    0.076718
+5        30  148704.046875    0.067037
+<Figure size 1000x700 with 2 Axes>
+
+=== Code cell 13; execution_count=13 ===
+       Before_SMOTE  After_SMOTE
+Class
+0            226602       226602
+1               378        22660
+
+=== Code cell 14; execution_count=14 ===
+Data preprocessing completed successfully!
+
+
+=== Code cell 15; execution_count=15 ===
+<Figure size 1200x500 with 2 Axes>
+Preprocessing evidence saved successfully
+
+
+=== Code cell 16; execution_count=16 ===
+Advanced ML environment ready
+
+
+=== Code cell 17; execution_count=17 ===
+Advanced ML pipeline created successfully
+
+
+=== Code cell 18; execution_count=18 ===
+Training: Logistic Regression
+
+Training: Histogram Gradient Boosting
+
+                         Model    PR_AUC   ROC_AUC  Brier_Score
+1  Histogram Gradient Boosting  0.857602  0.980184     0.000403
+0          Logistic Regression  0.754373  0.978117     0.002453
+Best model: Histogram Gradient Boosting
+
+
+=== Code cell 19; execution_count=19 ===
+<Figure size 1400x500 with 2 Axes>
+
+=== Code cell 20; execution_count=20 ===
+Probability calibration completed
+
+
+=== Code cell 21; execution_count=21 ===
+               Method    PR_AUC   ROC_AUC  Brier_Score
+0  Before Calibration  0.857602  0.980184     0.000403
+1   After Calibration  0.857448  0.980960     0.000369
+<Figure size 800x600 with 1 Axes>
+
+=== Code cell 22; execution_count=22 ===
+    threshold  flagged   tp   fp  fn      tn  precision    recall       fpr  \
+11       0.11      370  318   52  60  226550   0.859459  0.841270  0.000229
+10       0.10      373  318   55  60  226547   0.852547  0.841270  0.000243
+9        0.09      378  318   60  60  226542   0.841270  0.841270  0.000265
+7        0.07      391  320   71  58  226531   0.818414  0.846561  0.000313
+8        0.08      383  318   65  60  226537   0.830287  0.841270  0.000287
+6        0.06      398  321   77  57  226525   0.806533  0.849206  0.000340
+4        0.04      449  322  127  56  226475   0.717149  0.851852  0.000560
+5        0.05      418  321   97  57  226505   0.767943  0.849206  0.000428
+3        0.03      495  323  172  55  226430   0.652525  0.854497  0.000759
+1        0.01      923  330  593  48  226009   0.357530  0.873016  0.002617
+
+    prevented_loss  missed_loss  net_benefit
+11        33105.01     10720.07     32845.01
+10        33105.01     10720.07     32830.01
+9         33105.01     10720.07     32805.01
+7         33145.67     10679.41     32790.67
+8         33105.01     10720.07     32780.01
+6         33146.35     10678.73     32761.35
+4         33383.61     10441.47     32748.61
+5         33146.35     10678.73     32661.35
+3         33386.73     10438.35     32526.73
+1         35282.33      8542.75     32317.33
+Optimal Threshold: 0.11
+
+
+=== Code cell 23; execution_count=23 ===
+                                               0
+Model                Histogram Gradient Boosting
+Threshold                                   0.11
+PR_AUC                                  0.803839
+ROC_AUC                                 0.974529
+Precision                               0.813187
+Recall                                  0.778947
+F1_Score                                0.795699
+False_Positive_Rate                       0.0003
+Brier_Score                             0.000449
+True_Positives                                74
+False_Positives                               17
+False_Negatives                               21
+True_Negatives                             56634
+['models/development_model.joblib']
+
+=== Code cell 24; execution_count=24 ===
+     Feature  Importance       Std
+13       V14    0.098476  0.010938
+30  Hour_Sin    0.028124  0.003253
+31  Hour_Cos    0.025613  0.005915
+3         V4    0.023660  0.006013
+29      Time    0.009987  0.001538
+7         V8    0.008573  0.003778
+28    Amount    0.008171  0.001734
+11       V12    0.006068  0.004059
+0         V1    0.005565  0.003191
+6         V7    0.005055  0.001349
+2         V3    0.004585  0.001806
+16       V17    0.004390  0.001361
+19       V20    0.003696  0.001580
+1         V2    0.003377  0.001026
+17       V18    0.003241  0.001139
+<Figure size 1000x600 with 1 Axes>
+
+=== Code cell 25; execution_count=25 ===
+   txn_id Risk_Segment  Amount  Class  fraud_probability  risk_score
+0       1       BRS-03  149.62      0           0.000226        0.02
+1       2       BRS-05    2.69      0           0.000148        0.01
+2       3       BRS-08  378.66      0           0.002634        0.26
+3       4       BRS-06  123.50      0           0.000050        0.00
+4       5       BRS-03   69.99      0           0.000144        0.01
+5       6       BRS-13    3.67      0           0.000124        0.01
+6       7       BRS-05    4.99      0           0.000227        0.02
+7       8       BRS-13   40.80      0           0.000096        0.01
+8       9       BRS-19   93.20      0           0.000079        0.01
+9      10       BRS-13    3.68      0           0.000166        0.02
+Transactions scored: 283726
+OOF PR-AUC: 0.8502218782547838
+
+OOF ROC-AUC: 0.9843114503548323
+OOF Brier Score: 0.0003824869940276961
+
+
+=== Code cell 26; execution_count=26 ===
+    threshold  flagged   tp  fp   fn      tn  precision    recall       fpr  \
+10        0.1      480  399  81   74  283172   0.831250  0.843552  0.000286
+30        0.3      417  385  32   88  283221   0.923261  0.813953  0.000113
+50        0.5      395  371  24  102  283229   0.939241  0.784355  0.000085
+70        0.7      372  358  14  115  283239   0.962366  0.756871  0.000049
+90        0.9      337  327  10  146  283243   0.970326  0.691332  0.000035
+
+    prevented_loss  missed_loss
+10        44100.10     14491.29
+30        42729.30     15862.09
+50        40844.43     17746.96
+70        39008.01     19583.38
+90        35948.73     22642.66
+101 threshold scenarios generated successfully
+
+
+=== Code cell 27; execution_count=27 ===
+<Figure size 1500x500 with 2 Axes>
+
+=== Code cell 28; execution_count=28 ===
+   risk_segment  txn_count  fraud_count  total_amount   avg_amount  \
+9        BRS-10        829          220      57963.06    69.919252
+6        BRS-07      13917          133     526974.19    37.865502
+19       BRS-20       2392           10     257229.02   107.537216
+16       BRS-17       4170           16    5790106.95  1388.514856
+11       BRS-12       2348            9     408012.12   173.770068
+2        BRS-03      23972           37    1498369.09    62.504968
+5        BRS-06      23036           12    1805470.47    78.376041
+13       BRS-14       2442            1      42767.99    17.513509
+12       BRS-13      28005           11     792212.53    28.288253
+17       BRS-18      25570            9    1095805.63    42.855128
+4        BRS-05      30048            8    1534137.93    51.056241
+3        BRS-04      14026            2    1162110.13    82.853995
+14       BRS-15      11248            1    1523314.97   135.429852
+0        BRS-01      22758            2    2217307.99    97.429826
+1        BRS-02      27299            2    2548427.58    93.352415
+7        BRS-08       8239            0     665989.72    80.833805
+10       BRS-11      20341            0    1366125.45    67.161174
+8        BRS-09       6457            0     292055.79    45.230880
+15       BRS-16        321            0     522764.75  1628.550623
+18       BRS-19      16308            0     994856.32    61.004189
+
+    fraud_loss  avg_fraud_probability  fraud_rate   risk_lift risk_tier
+9     23027.01               0.267424    0.265380  159.186467      High
+6      7693.48               0.008853    0.009557    5.732499      High
+19      649.64               0.002686    0.004181    2.507707    Medium
+16    16850.61               0.003475    0.003837    2.301558    Medium
+11      705.89               0.002566    0.003833    2.299230    Medium
+2      5005.22               0.001412    0.001543    0.925839       Low
+5      1953.23               0.000471    0.000521    0.312473       Low
+13      179.66               0.000556    0.000410    0.245636       Low
+12      270.69               0.000476    0.000393    0.235611       Low
+17     1947.57               0.000471    0.000352    0.211130       Low
+4        53.78               0.000501    0.000266    0.159703       Low
+3        54.85               0.000243    0.000143    0.085533       Low
+14       19.59               0.000232    0.000089    0.053329       Low
+0       117.96               0.000204    0.000088    0.052715       Low
+1        62.21               0.000225    0.000073    0.043946       Low
+7         0.00               0.000176    0.000000    0.000000       Low
+10        0.00               0.000128    0.000000    0.000000       Low
+8         0.00               0.000083    0.000000    0.000000       Low
+15        0.00               0.003167    0.000000    0.000000       Low
+18        0.00               0.000110    0.000000    0.000000       Low
+
+=== Code cell 29; execution_count=29 ===
+<Figure size 1600x600 with 2 Axes>
+Top 3 segments by fraud rate:
+
+   risk_segment  txn_count  fraud_count  total_amount  avg_amount  fraud_loss  \
+9        BRS-10        829          220      57963.06   69.919252    23027.01
+6        BRS-07      13917          133     526974.19   37.865502     7693.48
+19       BRS-20       2392           10     257229.02  107.537216      649.64
+
+    avg_fraud_probability  fraud_rate   risk_lift risk_tier
+9                0.267424    0.265380  159.186467      High
+6                0.008853    0.009557    5.732499      High
+19               0.002686    0.004181    2.507707    Medium
+Top 3 segments by fraud loss:
+
+   risk_segment  txn_count  fraud_count  total_amount   avg_amount  \
+9        BRS-10        829          220      57963.06    69.919252
+16       BRS-17       4170           16    5790106.95  1388.514856
+6        BRS-07      13917          133     526974.19    37.865502
+
+    fraud_loss  avg_fraud_probability  fraud_rate   risk_lift risk_tier
+9     23027.01               0.267424    0.265380  159.186467      High
+16    16850.61               0.003475    0.003837    2.301558    Medium
+6      7693.48               0.008853    0.009557    5.732499      High
+
+=== Code cell 30; execution_count=30 ===
+Master CSV exported successfully
+
+   txn_id  time_seconds  day_index  hour_index  hour_of_day  amount  \
+0       1             0          0           0            0  149.62
+1       2             0          0           0            0    2.69
+2       3             1          0           0            0  378.66
+3       4             1          0           0            0  123.50
+4       5             2          0           0            0   69.99
+
+  risk_segment  is_fraud  fraud_probability  risk_score
+0       BRS-03         0           0.000226        0.02
+1       BRS-05         0           0.000148        0.01
+2       BRS-08         0           0.002634        0.26
+3       BRS-06         0           0.000050        0.00
+4       BRS-03         0           0.000144        0.01
+
+=== Code cell 31; execution_count=31 ===
+      Golden Number      Value
+0      transactions  283726.00
+1       fraud_count     473.00
+2  total_fraud_loss   58591.39
+ALL VALIDATION CHECKS PASSED
+
+
+=== Code cell 32; execution_count=32 ===
+Final model saved successfully
+
+
+=== Code cell 33; execution_count=33 ===
+Week 1 report generated successfully
+
+
+=== Code cell 34; execution_count=34 ===
+PASS - transactions_clean.parquet
+PASS - train_resampled.parquet
+PASS - test.parquet
+PASS - transactions_scored.csv
+PASS - segment_profile.csv
+PASS - threshold_curve.csv
+PASS - golden_numbers.json
+PASS - data_quality_audit.json
+PASS - fraud_model.joblib
+PASS - robust_scaler.joblib
+PASS - segment_kmeans.joblib
+PASS - week1_data_quality_report.md
+
+WEEK 1 PYTHON QUALITY GATE PASSED
+
+
+Unexecuted code cells: 0
+Cell errors: 0

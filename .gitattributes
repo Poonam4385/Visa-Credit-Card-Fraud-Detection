@@ -1,0 +1,3 @@
+*.pdf -diff
+*.pbix -diff
+*.xlsx -diff

@@ -1,0 +1,10 @@
+Metric,Value
+Total Transactions,283726.0
+Fraud Transactions,473.0
+Legitimate Transactions,283253.0
+Total Fraud Loss,58591.39
+Fraud Rate (%),0.1667
+Behavioural Risk Segments,20.0
+Dashboard Pages,3.0
+Dashboard Visuals,36.0
+DAX Measures,26.0

@@ -1,0 +1,4 @@
+Metric,Python,PostgreSQL,Status
+Transactions,283726.0,283726.0,PASS
+Fraud Count,473.0,473.0,PASS
+Total Fraud Loss,58591.39,58591.39,PASS

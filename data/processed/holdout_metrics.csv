@@ -1,0 +1,2 @@
+Model,Threshold,PR_AUC,ROC_AUC,Precision,Recall,F1_Score,False_Positive_Rate,Brier_Score,True_Positives,False_Positives,False_Negatives,True_Negatives
+Histogram Gradient Boosting,0.11,0.8038390850758949,0.9745285306433016,0.8131868131868132,0.7789473684210526,0.7956989247311828,0.00030008296411360787,0.00044885173813306666,74,17,21,56634

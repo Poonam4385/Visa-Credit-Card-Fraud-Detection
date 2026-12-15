@@ -1,0 +1,239 @@
+Extracted notebook execution transcript: 01_data_preparation.executed.ipynb
+Source: executed cell metadata and outputs embedded in the preserved notebook.
+No notebook cells were re-run to create this transcript.
+SHA-256: b0f5f96491b50d53b718091217ae4d83fc71a5d5eedda257b0263648c129c54b
+Code cells: 16
+
+=== Code cell 1; execution_count=1 ===
+[No stored cell output.]
+
+=== Code cell 2; execution_count=2 ===
+[No stored cell output.]
+
+=== Code cell 3; execution_count=3 ===
+Requirement already satisfied: kagglehub in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (1.0.3)
+Requirement already satisfied: certifi>=2026.10.19 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (2026.11.20)
+Requirement already satisfied: kagglesdk<1.0,>=0.1.38 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (0.1.39)
+Requirement already satisfied: packaging in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (26.4)
+Requirement already satisfied: pyyaml in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (6.0.5)
+Requirement already satisfied: requests in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (2.34.2)
+Requirement already satisfied: tqdm in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglehub) (4.70.1)
+Requirement already satisfied: protobuf in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from kagglesdk<1.0,>=0.1.38->kagglehub) (7.37.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from requests->kagglehub) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from requests->kagglehub) (3.22)
+Requirement already satisfied: urllib3<3,>=1.26 in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from requests->kagglehub) (2.8.1)
+Requirement already satisfied: colorama in d:\stage3_fraud_validation_20261215\.venv\lib\site-packages (from tqdm->kagglehub) (0.4.6)
+Note: you may need to restart the kernel to use updated packages.
+
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: D:\stage3_fraud_validation_20261215\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+
+=== Code cell 4; execution_count=4 ===
+Downloading to D:\stage3_fraud_validation_20261215\kagglehub-cache\datasets\mlg-ulb\creditcardfraud\3.archive...
+
+
+  0%|          | 0.00/66.0M [00:00<?, ?B/s]
+
+  2%|▏         | 1.00M/66.0M [00:00<01:01, 1.11MB/s]
+
+  3%|▎         | 2.00M/66.0M [00:01<00:31, 2.11MB/s]
+
+  5%|▍         | 3.00M/66.0M [00:01<00:20, 3.21MB/s]
+
+  8%|▊         | 5.00M/66.0M [00:01<00:11, 5.51MB/s]
+
+ 11%|█         | 7.00M/66.0M [00:01<00:07, 7.76MB/s]
+
+ 14%|█▎        | 9.00M/66.0M [00:01<00:06, 9.13MB/s]
+
+ 17%|█▋        | 11.0M/66.0M [00:01<00:05, 10.6MB/s]
+
+ 20%|█▉        | 13.0M/66.0M [00:02<00:04, 11.8MB/s]
+
+ 23%|██▎       | 15.0M/66.0M [00:02<00:04, 12.0MB/s]
+
+ 26%|██▌       | 17.0M/66.0M [00:02<00:04, 12.8MB/s]
+
+ 29%|██▉       | 19.0M/66.0M [00:02<00:03, 12.9MB/s]
+
+ 32%|███▏      | 21.0M/66.0M [00:02<00:03, 13.3MB/s]
+
+ 35%|███▍      | 23.0M/66.0M [00:02<00:03, 13.2MB/s]
+
+ 38%|███▊      | 25.0M/66.0M [00:02<00:03, 13.7MB/s]
+
+ 41%|████      | 27.0M/66.0M [00:03<00:03, 13.4MB/s]
+
+ 44%|████▍     | 29.0M/66.0M [00:03<00:02, 13.7MB/s]
+
+ 47%|████▋     | 31.0M/66.0M [00:03<00:02, 13.6MB/s]
+
+ 50%|█████     | 33.0M/66.0M [00:03<00:02, 13.6MB/s]
+
+ 53%|█████▎    | 35.0M/66.0M [00:03<00:02, 14.0MB/s]
+
+ 56%|█████▌    | 37.0M/66.0M [00:03<00:02, 13.7MB/s]
+
+ 59%|█████▉    | 39.0M/66.0M [00:03<00:02, 13.6MB/s]
+
+ 62%|██████▏   | 41.0M/66.0M [00:04<00:01, 14.0MB/s]
+
+ 65%|██████▌   | 43.0M/66.0M [00:04<00:01, 13.8MB/s]
+
+ 68%|██████▊   | 45.0M/66.0M [00:04<00:01, 13.8MB/s]
+
+ 71%|███████▏  | 47.0M/66.0M [00:04<00:01, 14.1MB/s]
+
+ 74%|███████▍  | 49.0M/66.0M [00:04<00:01, 14.0MB/s]
+
+ 77%|███████▋  | 51.0M/66.0M [00:04<00:01, 13.6MB/s]
+
+ 80%|████████  | 53.0M/66.0M [00:05<00:00, 13.8MB/s]
+
+ 83%|████████▎ | 55.0M/66.0M [00:05<00:00, 13.7MB/s]
+
+ 86%|████████▋ | 57.0M/66.0M [00:05<00:00, 14.3MB/s]
+
+ 89%|████████▉ | 59.0M/66.0M [00:05<00:00, 14.1MB/s]
+
+ 92%|█████████▏| 61.0M/66.0M [00:05<00:00, 13.9MB/s]
+
+ 96%|█████████▌| 63.0M/66.0M [00:05<00:00, 13.8MB/s]
+
+ 99%|█████████▊| 65.0M/66.0M [00:06<00:00, 10.1MB/s]
+
+100%|██████████| 66.0M/66.0M [00:06<00:00, 11.1MB/s]
+Extracting files...
+
+
+
+Dataset loaded successfully!
+Dataset shape: (284807, 31)
+
+   Time        V1        V2        V3        V4        V5        V6        V7  \
+0   0.0 -1.359807 -0.072781  2.536347  1.378155 -0.338321  0.462388  0.239599
+1   0.0  1.191857  0.266151  0.166480  0.448154  0.060018 -0.082361 -0.078803
+2   1.0 -1.358354 -1.340163  1.773209  0.379780 -0.503198  1.800499  0.791461
+3   1.0 -0.966272 -0.185226  1.792993 -0.863291 -0.010309  1.247203  0.237609
+4   2.0 -1.158233  0.877737  1.548718  0.403034 -0.407193  0.095921  0.592941
+
+         V8        V9  ...       V21       V22       V23       V24       V25  \
+0  0.098698  0.363787  ... -0.018307  0.277838 -0.110474  0.066928  0.128539
+1  0.085102 -0.255425  ... -0.225775 -0.638672  0.101288 -0.339846  0.167170
+2  0.247676 -1.514654  ...  0.247998  0.771679  0.909412 -0.689281 -0.327642
+3  0.377436 -1.387024  ... -0.108300  0.005274 -0.190321 -1.175575  0.647376
+4 -0.270533  0.817739  ... -0.009431  0.798278 -0.137458  0.141267 -0.206010
+
+        V26       V27       V28  Amount  Class
+0 -0.189115  0.133558 -0.021053  149.62      0
+1  0.125895 -0.008983  0.014724    2.69      0
+2 -0.139097 -0.055353 -0.059752  378.66      0
+3 -0.221929  0.062723  0.061458  123.50      0
+4  0.502292  0.219422  0.215153   69.99      0
+
+[5 rows x 31 columns]
+
+=== Code cell 5; execution_count=5 ===
+Original shape: (284807, 31)
+Missing values: 0
+
+Duplicates: 1081
+
+Clean shape: (283726, 32)
+Fraud count: 473
+Fraud rate (%): 0.1667101358352777
+
+          count        mean         std  min   25%    50%     75%       max
+Class
+0      283253.0   88.413575  250.379023  0.0  5.67  22.00   77.46  25691.16
+1         473.0  123.871860  260.211041  0.0  1.00   9.82  105.89   2125.87
+Data cleaning completed successfully!
+
+
+=== Code cell 6; execution_count=6 ===
+                  Metric         Value
+0  Original_transactions  284807.00000
+1     Clean_transactions  283726.00000
+2     Duplicates_removed    1081.00000
+3         Missing_values       0.00000
+4     Fraud_transactions     473.00000
+5         Fraud_rate_pct       0.16671
+
+=== Code cell 7; execution_count=7 ===
+<Figure size 1300x500 with 2 Axes>
+
+=== Code cell 8; execution_count=8 ===
+   Time  Hour_Index  Hour_of_Day  Day_Index  Hour_Sin  Hour_Cos
+0   0.0           0            0          0       0.0       1.0
+1   0.0           0            0          0       0.0       1.0
+2   1.0           0            0          0       0.0       1.0
+3   1.0           0            0          0       0.0       1.0
+4   2.0           0            0          0       0.0       1.0
+Total predictive features: 32
+
+
+=== Code cell 9; execution_count=9 ===
+<Figure size 1200x500 with 2 Axes>
+
+=== Code cell 10; execution_count=10 ===
+    Dataset  Transactions  Fraud  Fraud_Rate
+0  Training        226980    378    0.001665
+1   Holdout         56746     95    0.001674
+
+=== Code cell 11; execution_count=11 ===
+              Transactions  Frauds  Fraud_Rate
+Risk_Segment
+BRS-10                 829     220    0.265380
+BRS-07               13917     133    0.009557
+BRS-20                2392      10    0.004181
+BRS-17                4170      16    0.003837
+BRS-12                2348       9    0.003833
+BRS-03               23972      37    0.001543
+BRS-06               23036      12    0.000521
+BRS-14                2442       1    0.000410
+BRS-13               28005      11    0.000393
+BRS-18               25570       9    0.000352
+BRS-05               30048       8    0.000266
+BRS-04               14026       2    0.000143
+BRS-15               11248       1    0.000089
+BRS-01               22758       2    0.000088
+BRS-02               27299       2    0.000073
+BRS-08                8239       0    0.000000
+BRS-11               20341       0    0.000000
+BRS-09                6457       0    0.000000
+BRS-16                 321       0    0.000000
+BRS-19               16308       0    0.000000
+
+=== Code cell 12; execution_count=12 ===
+   Clusters        Inertia  Silhouette
+0         5  243644.062500    0.080284
+1        10  207842.781250    0.088654
+2        15  181829.109375    0.070974
+3        20  162191.718750    0.084879
+4        25  156163.750000    0.076718
+5        30  148704.046875    0.067037
+<Figure size 1000x700 with 2 Axes>
+
+=== Code cell 13; execution_count=13 ===
+       Before_SMOTE  After_SMOTE
+Class
+0            226602       226602
+1               378        22660
+
+=== Code cell 14; execution_count=14 ===
+Data preprocessing completed successfully!
+
+
+=== Code cell 15; execution_count=15 ===
+<Figure size 1200x500 with 2 Axes>
+Preprocessing evidence saved successfully
+
+
+=== Code cell 16; execution_count=16 ===
+Advanced ML environment ready
+
+
+Unexecuted code cells: 0
+Cell errors: 0

@@ -1,0 +1,13 @@
+Deliverable,Status,Verified result
+D1 - Data preparation,PASS,"Fresh-kernel isolated run passed: 16/16 code cells, no errors; output reconciliation passed; screenshot still outstanding"
+D2 - Risk scoring,PASS,"Fresh-kernel isolated run passed: 34/34 code cells, no errors; regenerated outputs match with negligible floating-point differences; screenshot still outstanding"
+D3 - Processed data and models,PASS,"Saved models loaded; transform and inference smoke test passed on five existing rows"
+D4 - Data quality report,PASS,"Report totals match 283726 transactions and 473 frauds"
+D5 - SQL scripts,PASS,"Sample-compatible scripts 00-04 executed successfully in isolated PostgreSQL validation database; production 30-day variant correctly not run"
+D6 - SQL findings,PASS,"Fresh reconciliation and analytical queries match expected totals and existing findings; execution log and CSV exports saved; screenshots still outstanding"
+D7 - Excel workbook,PARTIAL,"35 live formulas passed; zero cached formula-error cells; threshold and scenario checks passed; Power Query pane shows zero queries and connections"
+D8 - Statistical findings,PASS,"Memo values agree with the live Excel Z-test"
+D9 - Power BI dashboard,PARTIAL,"PBIX and three-page PDF present; 0.00 selection changed KPI cards; unsaved session closed without saving; disk PBIX matches pre-run copy; default selection, review cost, page/slicer/drill-through checks and screenshots remain unverified"
+D10 - Final report,PASS,"Corrected report now reflects Stage 2/3 verification; regenerated PDF structurally validates at 7 pages, within the 6-10 page requirement"
+D11 - Recorded walkthrough,FAIL,"Ready-to-read 8-minute script exists; no recording or shareable link"
+D12 - Repository,PARTIAL,"Local Git repository and reviewed commits prepared with large files, backups, duplicates, and machine-specific PBIP source trees excluded; no remote GitHub repository or shareable URL yet"
