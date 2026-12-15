@@ -30,3 +30,7 @@
 - Reviewer access and repository naming verification
 
 Alternative execution evidence requires reviewer approval.
+
+## Latest Video Update
+Walkthrough video link provided: https://go.screenpal.com/watch/cOloDXnaCeO
+Playback and duration require verification.

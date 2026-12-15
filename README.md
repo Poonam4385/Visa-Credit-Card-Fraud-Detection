@@ -229,3 +229,6 @@ This package is a partial-compliance submission, not a claim
 that all mandatory requirements have been fulfilled.
 
 [Final submission status](SUBMISSION_STATUS.md)
+
+## Recorded Walkthrough
+https://go.screenpal.com/watch/cOloDXnaCeO
